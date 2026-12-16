@@ -19,6 +19,19 @@ The project demonstrates endpoint onboarding, agent-to-manager communication, Fi
 | Agent communication | TCP 1514 |
 | Wazuh API | TCP 55000 (local manager API) |
 
+## Lab architecture
+
+```mermaid
+flowchart LR
+    A[macOS Tahoe endpoint<br/>Wazuh agent 001] -->|Encrypted agent channel<br/>TCP 1514| B[Ubuntu VM<br/>Wazuh manager]
+    B --> C[Wazuh alert analysis]
+    B --> D[Wazuh API]
+    C --> E[Wazuh dashboard]
+    D --> E
+```
+
+The manager and endpoint used private lab networking. Specific internal IP addresses are intentionally omitted from this public documentation.
+
 ## Project objectives
 
 - Deploy a Wazuh manager and connect a macOS endpoint.
@@ -83,6 +96,9 @@ Remaining failed checks were not all remediated. Some may reflect hardware/platf
 - [SCA assessment](documentation/sca-assessment.md)
 - [Consolidated findings and limitations](documentation/findings-and-limitations.md)
 - [SOC investigation methodology](documentation/project-methodology.md)
+- [Final SOC validation](documentation/soc-validation.md)
+- [Project conclusion](documentation/project-conclusion.md)
+- [Sanitised FIM configuration example](configuration/fim-config.example.xml)
 - [Evidence index](evidence/README.md)
 
 The evidence folders are prepared for the original dashboard and terminal screenshots. Screenshot files must be reviewed and redacted before they are published; the repository does not substitute recreated graphics for genuine evidence.
