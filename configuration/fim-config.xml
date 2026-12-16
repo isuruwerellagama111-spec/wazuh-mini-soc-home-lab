@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Sanitized example based on the lab's macOS Wazuh agent configuration.
-     Review paths and supported options for your own macOS/Wazuh version. -->
+     Replace 'your-username' with the local macOS account name before use. -->
 <ossec_config>
   <syscheck>
     <disabled>no</disabled>
@@ -8,7 +8,7 @@
     <scan_on_start>yes</scan_on_start>
     <directories>/private/etc,/usr/bin,/usr/sbin</directories>
     <directories>/bin,/sbin</directories>
-    <directories check_all="yes">~/wazuh-fim-lab</directories>
+    <directories check_all="yes">/Users/your-username/wazuh-fim-lab</directories>
     <synchronization>
       <enabled>yes</enabled>
       <interval>5m</interval>
