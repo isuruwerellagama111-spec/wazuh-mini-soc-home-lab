@@ -15,7 +15,7 @@ The macOS agent configuration included the following relevant `syscheck` setting
   <scan_on_start>yes</scan_on_start>
   <directories>/private/etc,/usr/bin,/usr/sbin</directories>
   <directories>/bin,/sbin</directories>
-  <directories check_all="yes">/Users/isuruwerellagama/wazuh-fim-lab</directories>
+  <directories check_all="yes">/Users/REPLACE_WITH_LOCAL_USERNAME/wazuh-fim-lab</directories>
   <synchronization>
     <enabled>yes</enabled>
     <interval>5m</interval>
@@ -24,25 +24,19 @@ The macOS agent configuration included the following relevant `syscheck` setting
 </syscheck>
 ```
 
-The dedicated test directory was:
+The dedicated test directory was `~/wazuh-fim-lab`. The configured scan frequency is 300 seconds (five minutes). macOS did not support the attempted real-time monitoring flag in this configuration, so it was removed. This project does not claim real-time FIM on this endpoint.
 
-`/Users/isuruwerellagama/wazuh-fim-lab`
+## Test cases and captured manager alerts
 
-The configured scan frequency is 300 seconds (five minutes). macOS did not support the attempted real-time monitoring flag in this configuration, so it was removed. This project does not claim real-time FIM on this endpoint.
+| Test | Wazuh rule | Meaning | Manager-side evidence |
+|---|---:|---|---|
+| File modified | 550 | Integrity checksum changed | Confirmed |
+| File added | 554 | New file detected | Confirmed |
+| File deleted | 553 | Monitored file deleted | Confirmed |
 
-## Test cases
+The captured alert records identify agent `001` (`AZUREMONARCH`) and the dedicated FIM test directory. The modification test showed the file size changing from 169 to 201 bytes and a changed SHA-256 digest. The add/delete tests were performed against a test file and generated the expected Rule 554 and Rule 553 events.
 
-| Test | Wazuh rule | Meaning |
-|---|---:|---|
-| File modified | 550 | Integrity checksum changed |
-| File added | 554 | New file detected |
-| File deleted | 553 | Monitored file deleted |
-
-The endpoint tests exercised all three actions, and the manager-side alert evidence captured during the earlier investigation includes Rule 550 (modified), Rule 554 (added), and Rule 553 (deleted) for agent `001`. A later search against the active alert log returned no recent Rule 553/554 records; the earlier captured alert evidence remains the basis for confirming those test events.
-
-## Example modification evidence
-
-A modification event showed a change in file size from 169 to 201 bytes and a changed SHA-256 hash. The event demonstrated that Wazuh detected a file-integrity change.
+A later search of the then-current alert log returned no recent Rule 553/554 records. This does not invalidate the earlier captured event records; it means the later tail/search did not find those older events in its current output.
 
 ## Operational note
 
