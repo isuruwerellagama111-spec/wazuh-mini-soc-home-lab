@@ -21,7 +21,7 @@ Recent entries in `/var/ossec/logs/alerts/alerts.json` included successful PAM s
 
 A manager-side search for agent 001 returned Rootcheck Rule 510 alerts for the hidden TCP 55555 finding. A separate search also returned FIM Rule 550 modification events from the Mac endpoint.
 
-A targeted manager-side search for Rules 553 and 554 did not return matching records. Therefore, only modification forwarding is confirmed by the final manager-side evidence.
+Earlier captured manager alert records included Rule 554 (file added) and Rule 553 (file deleted) for the endpoint's dedicated FIM test file. A later search of the current alert-log tail did not return recent matching records; the earlier captured records remain evidence of those test events.
 
 ## Validation summary
 
@@ -30,7 +30,7 @@ A targeted manager-side search for Rules 553 and 554 did not return matching rec
 - Manager alert logging: verified.
 - Mac Rootcheck alert forwarding: verified.
 - Mac FIM modification forwarding: verified.
-- Mac FIM addition/deletion forwarding: not confirmed in the final manager-side search.
+- Mac FIM addition/deletion forwarding: confirmed in earlier captured manager alert records; not present in the later alert-log tail search.
 
 ## Analyst note
 
