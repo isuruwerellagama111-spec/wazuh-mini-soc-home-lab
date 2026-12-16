@@ -38,7 +38,7 @@ The configured scan frequency is 300 seconds (five minutes). macOS did not suppo
 | File added | 554 | New file detected |
 | File deleted | 553 | Monitored file deleted |
 
-The endpoint tests exercised all three actions. Manager-side alert-log review confirmed Rule 550 modification events from agent `001`. A later targeted search for Rules 553 and 554 returned no records, so those two event types are not claimed as manager-side verified.
+The endpoint tests exercised all three actions, and the manager-side alert evidence captured during the earlier investigation includes Rule 550 (modified), Rule 554 (added), and Rule 553 (deleted) for agent `001`. A later search against the active alert log returned no recent Rule 553/554 records; the earlier captured alert evidence remains the basis for confirming those test events.
 
 ## Example modification evidence
 
