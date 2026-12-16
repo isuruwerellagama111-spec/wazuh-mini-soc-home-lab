@@ -8,8 +8,8 @@
 - macOS: Tahoe 26.5.2.25F84
 - Agent name: `AZUREMONARCH`
 - Agent ID: `001`
-- Manager address: `192.168.64.2`
-- Agent address observed: `192.168.64.1`
+- Manager network address: Private lab address (redacted)
+- Agent network address: Private lab address (redacted)
 - Agent communication port: TCP 1514
 
 ## Validation performed
@@ -41,4 +41,4 @@ Observed agents:
 
 The Linux `systemctl` and `agent_control` commands are run on the Ubuntu manager, not in macOS Terminal. The macOS agent uses its own `/Library/Ossec/bin/wazuh-control` utility.
 
-Do not publish API credentials, passwords, private keys, or installation password archives as evidence.
+Private network addresses are intentionally redacted from this public repository. Do not publish API credentials, passwords, private keys, or installation password archives as evidence.
