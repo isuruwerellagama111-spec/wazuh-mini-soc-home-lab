@@ -14,8 +14,8 @@ The project demonstrates endpoint onboarding, agent-to-manager communication, Fi
 | Endpoint | MacBook Air, Apple M4 |
 | Endpoint OS | macOS Tahoe 26.5.2.25F84 |
 | Wazuh agent | `AZUREMONARCH`, ID `001` |
-| Manager address | `192.168.64.2` |
-| Agent address | `192.168.64.1` |
+| Manager network address | Private lab address (redacted) |
+| Agent network address | Private lab address (redacted) |
 | Agent communication | TCP 1514 |
 | Wazuh API | TCP 55000 (local manager API) |
 
@@ -43,7 +43,7 @@ The Wazuh manager service was verified as `active (running)`. The manager's agen
 
 FIM was configured on the Mac endpoint for selected system directories and a dedicated test directory:
 
-`/Users/isuruwerellagama/wazuh-fim-lab`
+`~/wazuh-fim-lab`
 
 The test directory was used to exercise file creation, modification, and deletion. Manager-side alert records confirmed endpoint FIM modification events (Rule ID 550, level 7) from agent `001`. The local tests also produced addition (Rule 554) and deletion (Rule 553) events in the agent investigation. A later manager-side search did not return Rules 553/554, so forwarding of those two event types is not claimed as manager-verified in this report.
 
@@ -82,7 +82,7 @@ Remaining failed checks were not all remediated. Some may reflect hardware/platf
 - The vulnerability inventory and severity counts are point-in-time dashboard observations and may change after OS updates and feed refreshes.
 - The SCA score is a snapshot, not a guarantee of security.
 - Addition/deletion FIM events were exercised locally, but their presence in the manager's current alert-log search was not confirmed.
-- No credentials, API tokens, private keys, or passwords belong in this repository.
+- No credentials, API tokens, private keys, passwords, or private network addresses belong in this repository.
 
 ## Repository layout
 
