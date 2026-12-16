@@ -45,7 +45,7 @@ FIM was configured on the Mac endpoint for selected system directories and a ded
 
 `~/wazuh-fim-lab`
 
-The test directory was used to exercise file creation, modification, and deletion. Manager-side alert records confirmed endpoint FIM modification events (Rule ID 550, level 7) from agent `001`. The local tests also produced addition (Rule 554) and deletion (Rule 553) events in the agent investigation. A later manager-side search did not return Rules 553/554, so forwarding of those two event types is not claimed as manager-verified in this report.
+The test directory (`~/wazuh-fim-lab`) was used to exercise file creation, modification, and deletion. Manager-side alert records confirmed endpoint FIM modification events (Rule ID 550, level 7) from agent `001`. The local tests also produced addition (Rule 554) and deletion (Rule 553) events in the agent investigation. A later manager-side search did not return Rules 553/554, so forwarding of those two event types is not claimed as manager-verified in this report.
 
 ### 3. Rootcheck investigation
 
@@ -73,6 +73,19 @@ The CIS Apple macOS 26.0 Tahoe benchmark dashboard showed an improvement from:
 The later snapshot contained 66 checks. Some configuration changes were applied and verified locally, including automatic application updates, firewall stealth mode, printer sharing, Content Caching, and the administrator authentication setting.
 
 Remaining failed checks were not all remediated. Some may reflect hardware/platform applicability or benchmark limitations. The SCA investigation was closed with unresolved items documented rather than forcing a 100% score.
+
+## Documentation and evidence
+
+- [Environment setup](documentation/environment-setup.md)
+- [FIM testing](documentation/fim-testing.md)
+- [Rootcheck investigation](documentation/rootcheck-investigation.md)
+- [Vulnerability analysis](documentation/vulnerability-analysis.md)
+- [SCA assessment](documentation/sca-assessment.md)
+- [Consolidated findings and limitations](documentation/findings-and-limitations.md)
+- [SOC investigation methodology](documentation/project-methodology.md)
+- [Evidence index](evidence/README.md)
+
+The evidence folders are prepared for the original dashboard and terminal screenshots. Screenshot files must be reviewed and redacted before they are published; the repository does not substitute recreated graphics for genuine evidence.
 
 ## Important findings and limitations
 
