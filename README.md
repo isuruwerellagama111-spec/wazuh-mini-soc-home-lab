@@ -105,7 +105,7 @@ wazuh-mini-soc-home-lab/
     └── sca/
 ```
 
-Evidence screenshots will be added after reviewing them for passwords, tokens, personal data, and unrelated desktop information.
+The evidence index describes the screenshots to publish. Conversation screenshots have not yet been committed as image files; only reviewed, sanitized originals should be added.
 
 ## Skills demonstrated
 
