@@ -45,7 +45,7 @@ FIM was configured on the Mac endpoint for selected system directories and a ded
 
 `~/wazuh-fim-lab`
 
-The test directory (`~/wazuh-fim-lab`) was used to exercise file creation, modification, and deletion. Manager-side alert records confirmed endpoint FIM modification events (Rule ID 550, level 7) from agent `001`. The local tests also produced addition (Rule 554) and deletion (Rule 553) events in the agent investigation. A later manager-side search did not return Rules 553/554, so forwarding of those two event types is not claimed as manager-verified in this report.
+The test directory (`~/wazuh-fim-lab`) was used to exercise file creation, modification, and deletion. Captured manager-side alert records confirmed all three endpoint FIM event types from agent `001`: Rule 550 (modified), Rule 554 (added), and Rule 553 (deleted). A later search of the current alert-log tail did not return recent Rule 553/554 records, but earlier captured records provide evidence of those test events.
 
 ### 3. Rootcheck investigation
 
