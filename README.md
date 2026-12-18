@@ -4,7 +4,7 @@ A hands-on Security Operations Centre (SOC) home lab built with **Wazuh 4.14.11*
 
 The project demonstrates endpoint onboarding, agent-to-manager communication, File Integrity Monitoring (FIM), Rootcheck investigation, vulnerability inventory review, and Security Configuration Assessment (SCA).
 
-> **Project status:** Practical investigation and final SOC validation are substantially complete. Documentation and evidence are being organised. Some findings remain unresolved and are explicitly recorded as limitations.
+> **Project status:** Core lab implementation, investigation, validation, documentation, and the selected screenshot evidence are complete for this iteration. Remaining technical follow-ups are documented honestly below.
 
 ## Lab architecture
 
@@ -19,18 +19,16 @@ The project demonstrates endpoint onboarding, agent-to-manager communication, Fi
 | Agent communication | TCP 1514 |
 | Wazuh API | TCP 55000 (local manager API) |
 
-## Lab architecture
-
 ```mermaid
 flowchart LR
-    A[macOS Tahoe endpoint<br/>Wazuh agent 001] -->|Encrypted agent channel<br/>TCP 1514| B[Ubuntu VM<br/>Wazuh manager]
+    A[macOS Tahoe endpoint<br/>Wazuh agent 001] -->|Agent channel<br/>TCP 1514| B[Ubuntu VM<br/>Wazuh manager]
     B --> C[Wazuh alert analysis]
     B --> D[Wazuh API]
     C --> E[Wazuh dashboard]
     D --> E
 ```
 
-The manager and endpoint used private lab networking. Specific internal IP addresses are intentionally omitted from this public documentation.
+Specific internal IP addresses are intentionally omitted from this public documentation.
 
 ## Project objectives
 
@@ -54,11 +52,9 @@ The Wazuh manager service was verified as `active (running)`. The manager's agen
 
 ### 2. File Integrity Monitoring
 
-FIM was configured on the Mac endpoint for selected system directories and a dedicated test directory:
+FIM was configured on the Mac endpoint for selected system directories and a dedicated test directory: `~/wazuh-fim-lab`.
 
-`~/wazuh-fim-lab`
-
-The test directory (`~/wazuh-fim-lab`) was used to exercise file creation, modification, and deletion. Captured manager-side alert records confirmed all three endpoint FIM event types from agent `001`: Rule 550 (modified), Rule 554 (added), and Rule 553 (deleted). A later search of the current alert-log tail did not return recent Rule 553/554 records, but earlier captured records provide evidence of those test events.
+The test directory was used to exercise file creation, modification, and deletion. Captured manager-side alert records confirmed all three endpoint FIM event types from agent `001`: Rule 550 (modified), Rule 554 (added), and Rule 553 (deleted). A later search of the current alert-log tail did not return recent Rule 553/554 records, but earlier captured records provide evidence of those test events.
 
 ### 3. Rootcheck investigation
 
@@ -87,7 +83,18 @@ The later snapshot contained 66 checks. Some configuration changes were applied 
 
 Remaining failed checks were not all remediated. Some may reflect hardware/platform applicability or benchmark limitations. The SCA investigation was closed with unresolved items documented rather than forcing a 100% score.
 
-## Documentation and evidence
+## Screenshot evidence
+
+The repository contains four genuine, sanitized screenshots from the lab:
+
+1. [Agent overview](evidence/agent-overview/01-agent-overview.png)
+2. [FIM modification event](evidence/fim/02-fim-modification-event.png)
+3. [Rootcheck alert detail](evidence/rootcheck/03-rootcheck-alert-detail.png)
+4. [Vulnerability inventory](evidence/vulnerability-detection/04-vulnerability-inventory.png)
+
+See the [evidence index](evidence/README.md) for descriptions and the [SCA assessment](documentation/sca-assessment.md) for the later 64% result. A separate screenshot of that later SCA snapshot was not included in this four-image set.
+
+## Documentation
 
 - [Environment setup](documentation/environment-setup.md)
 - [FIM testing](documentation/fim-testing.md)
@@ -101,8 +108,6 @@ Remaining failed checks were not all remediated. Some may reflect hardware/platf
 - [Sanitised FIM configuration example](configuration/fim-config.example.xml)
 - [Evidence index](evidence/README.md)
 
-The evidence folders are prepared for the original dashboard and terminal screenshots. Screenshot files must be reviewed and redacted before they are published; the repository does not substitute recreated graphics for genuine evidence.
-
 ## Important findings and limitations
 
 - Rootcheck alerts are indicators for investigation, not proof of a rootkit.
@@ -112,29 +117,6 @@ The evidence folders are prepared for the original dashboard and terminal screen
 - The SCA score is a snapshot, not a guarantee of security.
 - Addition/deletion FIM events were exercised locally, but their presence in the manager's current alert-log search was not confirmed.
 - No credentials, API tokens, private keys, passwords, or private network addresses belong in this repository.
-
-## Repository layout
-
-```text
-wazuh-mini-soc-home-lab/
-├── README.md
-├── configuration/
-│   └── fim-config.xml
-├── documentation/
-│   ├── environment-setup.md
-│   ├── fim-testing.md
-│   ├── rootcheck-investigation.md
-│   ├── vulnerability-analysis.md
-│   └── sca-assessment.md
-└── evidence/
-    ├── agent-overview/
-    ├── fim/
-    ├── rootcheck/
-    ├── vulnerability-detection/
-    └── sca/
-```
-
-The evidence index describes the screenshots to publish. Conversation screenshots have not yet been committed as image files; only reviewed, sanitized originals should be added.
 
 ## Skills demonstrated
 
