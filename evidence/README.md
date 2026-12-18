@@ -1,26 +1,22 @@
-# Evidence Index
+# Screenshot Evidence Index
 
-This folder is reserved for reviewed screenshots captured during the lab. Screenshots should be genuine dashboard or terminal evidence and should be checked before publication.
+This folder contains the selected genuine screenshots captured during the Wazuh Mini SOC Home Lab. Each image is stored in the folder matching the evidence category.
 
-## Recommended evidence
+## Published screenshots
 
-| Suggested filename | Evidence to capture |
+| Screenshot | What it shows |
 |---|---|
-| `agent-status.png` | Wazuh agent list showing manager and AZUREMONARCH active |
-| `manager-health.png` | Ubuntu manager service showing active (running) |
-| `fim-modification.png` | Wazuh event details for a Mac Rule 550 modification |
-| `fim-test-results.png` | Local FIM test evidence for file create/modify/delete |
-| `rootcheck-events.png` | Rootcheck event details and agent identity |
-| `rootcheck-api-summary.png` | API summary showing scan completion and finding count |
-| `vulnerability-inventory.png` | Vulnerability Detection inventory and severity filters |
-| `sca-score.png` | CIS macOS Tahoe SCA score snapshot |
+| [01-agent-overview.png](agent-overview/01-agent-overview.png) | Wazuh overview and endpoint context |
+| [02-fim-modification-event.png](fim/02-fim-modification-event.png) | File Integrity Monitoring modification event |
+| [03-rootcheck-alert-detail.png](rootcheck/03-rootcheck-alert-detail.png) | Rootcheck Rule 510 alert detail |
+| [04-vulnerability-inventory.png](vulnerability-detection/04-vulnerability-inventory.png) | Endpoint vulnerability inventory |
 
-## Privacy and evidence integrity
+## Additional assessment notes
 
-- Redact private IP addresses, passwords, API tokens, keys, personal files, and unrelated desktop content.
-- Do not edit alert contents or fabricate dashboard results.
-- Keep the original screenshots privately; publish only sanitized copies.
-- Add capture date and a short explanation in the relevant documentation.
-- A screenshot is supporting evidence, not proof beyond what is visible in it.
+The overview image shows the earlier baseline dashboard snapshot (56% SCA). The later SCA snapshot reached 64% (41 passed, 23 failed, 2 not applicable across 66 checks). A separate image of that later SCA state was not part of the selected four screenshots; see [the SCA assessment](../documentation/sca-assessment.md).
 
-Screenshots shared in the ChatGPT conversation have not yet been committed as image files. This index records the intended evidence set without pretending those image files are already present in the repository.
+## Evidence integrity and privacy
+
+- Images are genuine lab screenshots, not recreated dashboard graphics.
+- Private network/device details and unrelated information should remain redacted.
+- Screenshots support the specific observations visible in them; they do not prove more than that.
