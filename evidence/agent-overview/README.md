@@ -1,3 +1,3 @@
-# Agent overview evidence
+# Agent Overview Evidence
 
-Place the genuine Wazuh dashboard screenshot showing the manager and AZUREMONARCH (001) agent status here. Redact internal addresses and unrelated desktop information before publishing.
+[01-agent-overview.png](01-agent-overview.png) shows the Wazuh overview and endpoint context for the lab agent `AZUREMONARCH` (ID `001`).
