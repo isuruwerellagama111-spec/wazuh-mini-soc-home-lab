@@ -1,12 +1,7 @@
-# Wazuh Mini SOC Home Lab — Screenshot Evidence
+# Security Configuration Assessment Evidence
 
-Genuine screenshots captured during the lab. The images are cropped to the Wazuh application and redacted where private network/device details appeared.
+The later CIS Apple macOS 26.0 Tahoe benchmark snapshot reached **64%**: 41 passed, 23 failed, and 2 not applicable across 66 checks.
 
-1. `01-agent-overview.png` — endpoint context and Wazuh overview dashboard.
-2. `02-fim-modification-event.png` — File Integrity Monitoring event view.
-3. `03-rootcheck-alert-detail.png` — Rootcheck Rule 510 event detail.
-4. `04-vulnerability-inventory.png` — endpoint vulnerability inventory view.
+A separate screenshot of this later SCA dashboard state was not included in the selected four-image evidence set. The earlier 56% baseline is visible in the [agent overview screenshot](../agent-overview/01-agent-overview.png).
 
-The overview screenshot shows the earlier baseline dashboard snapshot (56% SCA). The later 64% SCA result (41 passed, 23 failed, 2 not applicable) is documented in `documentation/sca-assessment.md`; a separate genuine screenshot of that later dashboard state was not in the selected screenshot set.
-
-Review the redactions before publishing. These files are genuine evidence, not recreated UI.
+See the [SCA assessment report](../../documentation/sca-assessment.md) for the changes made, remaining failures, and limitations.
