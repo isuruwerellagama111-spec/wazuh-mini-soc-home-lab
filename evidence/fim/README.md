@@ -1,3 +1,3 @@
-# FIM evidence
+# File Integrity Monitoring Evidence
 
-Place genuine screenshots showing the FIM configuration and the Rule 550 (modified), Rule 554 (added), and Rule 553 (deleted) test events here. Redact personal usernames and local file paths if they are not necessary.
+[02-fim-modification-event.png](02-fim-modification-event.png) shows a captured File Integrity Monitoring modification event. The wider investigation also exercised file addition and deletion; the corresponding Rule 554 and Rule 553 observations are described in the [FIM testing notes](../../documentation/fim-testing.md).
